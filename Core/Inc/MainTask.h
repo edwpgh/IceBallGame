@@ -12,6 +12,14 @@
 #include "task.h"
 #include "main.h"
 #include "cmsis_os.h"
+#include "gpio.h"
+
+void MainTask(void *argument);
+
+extern int LUp ;
+extern int LDown;
+extern int RUp ;
+extern int RDown;
 
 
 #endif /* INC_MAINTASK_H_ */

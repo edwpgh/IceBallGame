@@ -57,6 +57,24 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define LDown_Pin GPIO_PIN_1
+#define LDown_GPIO_Port GPIOA
+#define LUp_Pin GPIO_PIN_2
+#define LUp_GPIO_Port GPIOA
+#define RDown_Pin GPIO_PIN_3
+#define RDown_GPIO_Port GPIOA
+#define RUp_Pin GPIO_PIN_4
+#define RUp_GPIO_Port GPIOA
+#define RDIR_Pin GPIO_PIN_5
+#define RDIR_GPIO_Port GPIOA
+#define RENA_Pin GPIO_PIN_6
+#define RENA_GPIO_Port GPIOA
+#define LDIR_Pin GPIO_PIN_1
+#define LDIR_GPIO_Port GPIOB
+#define LENA_Pin GPIO_PIN_2
+#define LENA_GPIO_Port GPIOB
+#define ASK_LED_Pin GPIO_PIN_6
+#define ASK_LED_GPIO_Port GPIOF
 
 /* USER CODE BEGIN Private defines */
 

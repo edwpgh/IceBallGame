@@ -12,6 +12,9 @@
 #include "task.h"
 #include "main.h"
 #include "cmsis_os.h"
+#include "gpio.h"
+#include "MainTask.h"
+#include "tim.h"
 
  void SteppMotorTask(void *argument);
 
