@@ -50,10 +50,11 @@ void MX_GPIO_Init(void)
   __HAL_RCC_GPIOF_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, RDIR_Pin|RENA_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOA, RDIR_Pin|RENA_Pin|SR_LED_LACH_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, LDIR_Pin|LENA_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, LDIR_Pin|LENA_Pin|SR_LED_CLK_Pin|SR_LED_MR_Pin
+                          |SR_LED_SER_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(ASK_LED_GPIO_Port, ASK_LED_Pin, GPIO_PIN_RESET);
@@ -64,15 +65,17 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : PAPin PAPin */
-  GPIO_InitStruct.Pin = RDIR_Pin|RENA_Pin;
+  /*Configure GPIO pins : PAPin PAPin PAPin */
+  GPIO_InitStruct.Pin = RDIR_Pin|RENA_Pin|SR_LED_LACH_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : PBPin PBPin */
-  GPIO_InitStruct.Pin = LDIR_Pin|LENA_Pin;
+  /*Configure GPIO pins : PBPin PBPin PBPin PBPin
+                           PBPin */
+  GPIO_InitStruct.Pin = LDIR_Pin|LENA_Pin|SR_LED_CLK_Pin|SR_LED_MR_Pin
+                          |SR_LED_SER_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;

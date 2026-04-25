@@ -75,6 +75,14 @@ void Error_Handler(void);
 #define LENA_GPIO_Port GPIOB
 #define ASK_LED_Pin GPIO_PIN_6
 #define ASK_LED_GPIO_Port GPIOF
+#define SR_LED_LACH_Pin GPIO_PIN_15
+#define SR_LED_LACH_GPIO_Port GPIOA
+#define SR_LED_CLK_Pin GPIO_PIN_3
+#define SR_LED_CLK_GPIO_Port GPIOB
+#define SR_LED_MR_Pin GPIO_PIN_4
+#define SR_LED_MR_GPIO_Port GPIOB
+#define SR_LED_SER_Pin GPIO_PIN_5
+#define SR_LED_SER_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
