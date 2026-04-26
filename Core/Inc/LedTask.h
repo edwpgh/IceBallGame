@@ -14,6 +14,7 @@
 #include "cmsis_os.h"
 #include "gpio.h"
 #include "MainTask.h"
+#include <stdlib.h>
 
 void LedTask(void *argument);
 
