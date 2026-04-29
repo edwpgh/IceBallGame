@@ -73,6 +73,12 @@ void Error_Handler(void);
 #define LDIR_GPIO_Port GPIOB
 #define LENA_Pin GPIO_PIN_2
 #define LENA_GPIO_Port GPIOB
+#define MS_SR_CP_Pin GPIO_PIN_10
+#define MS_SR_CP_GPIO_Port GPIOA
+#define MS_SR_PL_Pin GPIO_PIN_11
+#define MS_SR_PL_GPIO_Port GPIOA
+#define MS_SR_Out_Pin GPIO_PIN_12
+#define MS_SR_Out_GPIO_Port GPIOA
 #define ASK_LED_Pin GPIO_PIN_6
 #define ASK_LED_GPIO_Port GPIOF
 #define SR_LED_LACH_Pin GPIO_PIN_15

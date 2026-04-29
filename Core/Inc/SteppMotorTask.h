@@ -15,6 +15,7 @@
 #include "gpio.h"
 #include "MainTask.h"
 #include "tim.h"
+#include "MSTask.h"
 
  void SteppMotorTask(void *argument);
 

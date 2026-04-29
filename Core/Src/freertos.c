@@ -68,6 +68,13 @@ const osThreadAttr_t myTask03_attributes = {
   .stack_size = 128 * 4,
   .priority = (osPriority_t) osPriorityLow,
 };
+/* Definitions for MicroswitchTask */
+osThreadId_t MicroswitchTaskHandle;
+const osThreadAttr_t MicroswitchTask_attributes = {
+  .name = "MicroswitchTask",
+  .stack_size = 128 * 4,
+  .priority = (osPriority_t) osPriorityLow,
+};
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -77,6 +84,7 @@ const osThreadAttr_t myTask03_attributes = {
 void MainTask(void *argument);
 void SteppMotorTask(void *argument);
 void LedTask(void *argument);
+void MS_Task(void *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -115,6 +123,9 @@ void MX_FREERTOS_Init(void) {
 
   /* creation of myTask03 */
   myTask03Handle = osThreadNew(LedTask, NULL, &myTask03_attributes);
+
+  /* creation of MicroswitchTask */
+  MicroswitchTaskHandle = osThreadNew(MS_Task, NULL, &MicroswitchTask_attributes);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -178,6 +189,24 @@ __weak void LedTask(void *argument)
     osDelay(1);
   }
   /* USER CODE END LedTask */
+}
+
+/* USER CODE BEGIN Header_MS_Task */
+/**
+* @brief Function implementing the MicroswichTask thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_MS_Task */
+__weak void MS_Task(void *argument)
+{
+  /* USER CODE BEGIN MS_Task */
+  /* Infinite loop */
+  for(;;)
+  {
+    osDelay(1);
+  }
+  /* USER CODE END MS_Task */
 }
 
 /* Private application code --------------------------------------------------*/
