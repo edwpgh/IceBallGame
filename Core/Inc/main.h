@@ -73,6 +73,8 @@ void Error_Handler(void);
 #define LDIR_GPIO_Port GPIOB
 #define LENA_Pin GPIO_PIN_2
 #define LENA_GPIO_Port GPIOB
+#define CS_MAX7219_Pin GPIO_PIN_14
+#define CS_MAX7219_GPIO_Port GPIOB
 #define MS_SR_CP_Pin GPIO_PIN_10
 #define MS_SR_CP_GPIO_Port GPIOA
 #define MS_SR_PL_Pin GPIO_PIN_11
