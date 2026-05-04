@@ -6,27 +6,27 @@
  */
 
 #include "SteppMotorTask.h"
-///////////////      1  2  3  4  5
-uint8_t Digit[8] = { 1, 8, 4, 7, 2, 5, 3, 6};
-uint8_t TxData[4] = { 0x11, 0x22, 0x33, 0x44};
+
+//uint8_t TxData[4] = { 0x11, 0x22, 0x33, 0x44}; Test SPI
 /* USER CODE END Header_SteppMotorTask */
+
  void SteppMotorTask(void *argument)
 {
   /* USER CODE BEGIN SteppMotorTask */
   /* Infinite loop */
-	 max7219_Init(0x08);
+
 	 HAL_TIM_OC_Start(&htim3, TIM_CHANNEL_2);
 	 HAL_TIM_OC_Start(&htim3, TIM_CHANNEL_3);
-	 max7219_Decode_On();
+//	 max7219_Decode_On();
 
-	 max7219_PrintDigit(1, 1, false);
-	 max7219_PrintDigit(2, 8, false);
-	 max7219_PrintDigit(3, 4, false);
-	 max7219_PrintDigit(4, 7, false);
-	 max7219_PrintDigit(5, 2, false); /////
-	 max7219_PrintDigit(6, 5, false);
-	 max7219_PrintDigit(7, 3, false);
-	 max7219_PrintDigit(8, 6, false);
+//	 max7219_PrintDigit(Digit[1], 1, false);
+//	 max7219_PrintDigit(Digit[2], 2, false);
+//	 max7219_PrintDigit(Digit[3], 3, false);
+//	 max7219_PrintDigit(Digit[4], 4, false);
+//	 max7219_PrintDigit(Digit[5], 5, false); /////
+//	 max7219_PrintDigit(Digit[6], 6, false);
+//	 max7219_PrintDigit(Digit[7], 7, false);
+//	 max7219_PrintDigit(Digit[8], 8, false);
 
   for(;;)
   {
@@ -65,11 +65,14 @@ uint8_t TxData[4] = { 0x11, 0x22, 0x33, 0x44};
 		HAL_TIM_OC_Stop(&htim3, TIM_CHANNEL_3);
 		HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
 	}
+
 	//////////////////////////////////////////
 //	HAL_GPIO_WritePin(CS_MAX7219_GPIO_Port, CS_MAX7219_Pin, GPIO_PIN_RESET);
 //	HAL_SPI_Transmit(&hspi2, TxData, 4, 100);
 //	HAL_GPIO_WritePin(CS_MAX7219_GPIO_Port, CS_MAX7219_Pin, GPIO_PIN_SET);
 
+
+//     PlayDisplay();
     osDelay(1);
   }
   /* USER CODE END SteppMotorTask */

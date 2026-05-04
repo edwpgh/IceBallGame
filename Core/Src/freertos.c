@@ -61,10 +61,10 @@ const osThreadAttr_t SteppMotor_attributes = {
   .stack_size = 128 * 4,
   .priority = (osPriority_t) osPriorityLow,
 };
-/* Definitions for myTask03 */
-osThreadId_t myTask03Handle;
-const osThreadAttr_t myTask03_attributes = {
-  .name = "myTask03",
+/* Definitions for Led */
+osThreadId_t LedHandle;
+const osThreadAttr_t Led_attributes = {
+  .name = "Led",
   .stack_size = 128 * 4,
   .priority = (osPriority_t) osPriorityLow,
 };
@@ -72,6 +72,13 @@ const osThreadAttr_t myTask03_attributes = {
 osThreadId_t MicroswitchTaskHandle;
 const osThreadAttr_t MicroswitchTask_attributes = {
   .name = "MicroswitchTask",
+  .stack_size = 128 * 4,
+  .priority = (osPriority_t) osPriorityLow,
+};
+/* Definitions for Max */
+osThreadId_t MaxHandle;
+const osThreadAttr_t Max_attributes = {
+  .name = "Max",
   .stack_size = 128 * 4,
   .priority = (osPriority_t) osPriorityLow,
 };
@@ -85,6 +92,7 @@ void MainTask(void *argument);
 void SteppMotorTask(void *argument);
 void LedTask(void *argument);
 void MS_Task(void *argument);
+void MaxTask(void *argument);
 
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
 
@@ -121,11 +129,14 @@ void MX_FREERTOS_Init(void) {
   /* creation of SteppMotor */
   SteppMotorHandle = osThreadNew(SteppMotorTask, NULL, &SteppMotor_attributes);
 
-  /* creation of myTask03 */
-  myTask03Handle = osThreadNew(LedTask, NULL, &myTask03_attributes);
+  /* creation of Led */
+  LedHandle = osThreadNew(LedTask, NULL, &Led_attributes);
 
   /* creation of MicroswitchTask */
   MicroswitchTaskHandle = osThreadNew(MS_Task, NULL, &MicroswitchTask_attributes);
+
+  /* creation of Max */
+  MaxHandle = osThreadNew(MaxTask, NULL, &Max_attributes);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -207,6 +218,24 @@ __weak void MS_Task(void *argument)
     osDelay(1);
   }
   /* USER CODE END MS_Task */
+}
+
+/* USER CODE BEGIN Header_MaxTask */
+/**
+* @brief Function implementing the Max thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_MaxTask */
+__weak void MaxTask(void *argument)
+{
+  /* USER CODE BEGIN MaxTask */
+  /* Infinite loop */
+  for(;;)
+  {
+    osDelay(1);
+  }
+  /* USER CODE END MaxTask */
 }
 
 /* Private application code --------------------------------------------------*/

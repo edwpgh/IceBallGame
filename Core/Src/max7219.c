@@ -70,8 +70,8 @@ void max7219_Clean()
 void max7219_SendData(uint8_t addr, uint8_t data)
 {
 	CS_SET();
-	HAL_SPI_Transmit(&hspi2, &addr, 1, HAL_MAX_DELAY);
-	HAL_SPI_Transmit(&hspi2, &data, 1, HAL_MAX_DELAY);
+	HAL_SPI_Transmit_IT(&hspi2, &addr, 1);
+	HAL_SPI_Transmit_IT(&hspi2, &data, 1);
 	CS_RESET();
 }
 
@@ -251,3 +251,27 @@ static uint32_t lcdPow10(uint8_t n)
 
 	return retval;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

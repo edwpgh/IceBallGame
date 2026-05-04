@@ -16,7 +16,6 @@
 #include "MainTask.h"
 #include "tim.h"
 #include "MSTask.h"
-#include "max7219.h"
 
 
  void SteppMotorTask(void *argument);

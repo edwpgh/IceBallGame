@@ -38,6 +38,7 @@ void MainTask(void *argument)
 	  else
 		  RUp = 0;
 
+
     osDelay(1);
   }
   /* USER CODE END MainTask */

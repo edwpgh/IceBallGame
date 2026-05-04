@@ -20,6 +20,9 @@ extern int LUp ;
 extern int LDown;
 extern int RUp ;
 extern int RDown;
+extern uint8_t Hole_MSs[11];
+
+
 
 
 #endif /* INC_MAINTASK_H_ */
