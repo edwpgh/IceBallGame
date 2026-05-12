@@ -57,6 +57,8 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define StartButton_Pin GPIO_PIN_0
+#define StartButton_GPIO_Port GPIOA
 #define LDown_Pin GPIO_PIN_1
 #define LDown_GPIO_Port GPIOA
 #define LUp_Pin GPIO_PIN_2

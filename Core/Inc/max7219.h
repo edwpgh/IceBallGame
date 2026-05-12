@@ -39,7 +39,7 @@ typedef enum {
 } MAX7219_Digits;
 
 typedef enum {
-	NUM_0		= 0x00, ///
+	NUM_0		= 0x00,
 	NUM_1		= 0x01,
 	NUM_2		= 0x02,
 	NUM_3		= 0x03,
@@ -50,11 +50,17 @@ typedef enum {
 	NUM_8		= 0x08,
 	NUM_9		= 0x09,
 	MINUS		= 0x0A,
-	LETTER_Y	= 0x6E,
-	LETTER_A	= 0x77,
+	LETTER_E	= 0x0B,
+	LETTER_H	= 0x0C,
 	LETTER_L	= 0x0D,
 	LETTER_P	= 0x0E,
-	BLANK		= 0x0F
+	BLANK		= 0x0F,
+	LETTER_A	= 0x10,
+	LETTER_Y    = 0x11,
+	LETTER_C    = 0x12,
+	LETTER_B    = 0x13,
+	LETTER_I    = 0x14
+
 }MAX7219_Numeric;
 
 void max7219_Init(uint8_t intensivity);

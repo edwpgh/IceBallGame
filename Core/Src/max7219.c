@@ -28,7 +28,13 @@ static uint8_t SYMBOLS[] = {
 		0x37,	// letter H
 		0x0E,	// letter L
 		0x67,	// letter P
-		0x00	// blank
+		0x00,	// blank
+		0x77,   // LETTER A
+		0x3B,   // LETTER Y
+		0x4E,   // LETTER C
+		0x1F,   // LETTER B
+		0x30    // LETTER I
+
 };
 
 static uint16_t getSymbol(uint8_t number);

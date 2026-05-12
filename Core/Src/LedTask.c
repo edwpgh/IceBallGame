@@ -156,9 +156,9 @@ void LedTask(void *argument)
 ///////////////////////////////////////////////////
 
 //		}
-		WinMode_LED();
-		LoseMode_LED();
-		DemoMode_LED();
+//		WinMode_LED();
+//		LoseMode_LED();
+//		DemoMode_LED();
 
 		osDelay(1);
 	}

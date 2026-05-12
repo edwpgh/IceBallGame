@@ -6,10 +6,11 @@
  */
 
 
-#include "stm32f1xx_hal.h"
-#include "stdio.h"
 
-extern UART_HandleTypeDef huart1;
+#include "stdio.h"
+#include "DFPLAYER_MINI.h"
+
+extern UART_HandleTypeDef huart;
 #define DF_UART &huart1
 
 #define Source      0x02  // TF CARD

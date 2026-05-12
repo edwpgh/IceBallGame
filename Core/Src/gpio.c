@@ -61,9 +61,9 @@ void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(ASK_LED_GPIO_Port, ASK_LED_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pins : PAPin PAPin PAPin PAPin
-                           PAPin */
-  GPIO_InitStruct.Pin = LDown_Pin|LUp_Pin|RDown_Pin|RUp_Pin
-                          |MS_SR_Out_Pin;
+                           PAPin PAPin */
+  GPIO_InitStruct.Pin = StartButton_Pin|LDown_Pin|LUp_Pin|RDown_Pin
+                          |RUp_Pin|MS_SR_Out_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);

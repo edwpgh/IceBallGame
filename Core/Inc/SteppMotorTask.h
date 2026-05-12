@@ -16,10 +16,14 @@
 #include "MainTask.h"
 #include "tim.h"
 #include "MSTask.h"
+#include "stdio.h"
+#include "stdint.h"
+#include "limits.h"
 
 
  void SteppMotorTask(void *argument);
 
+extern osThreadId_t SteppMotorHandle;
 
 
 #endif /* INC_STEPPMOTORTASK_H_ */
