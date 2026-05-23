@@ -44,7 +44,8 @@ void Drop_SteppMotor(void)
 {
 //	HAL_TIM_Base_Start(&htim3);
 
-
+	uint8_t right_active = 1;
+	uint8_t left_active  = 1;
 
 
 //	for(int i =0 ; i<1000 ; i++)
@@ -66,44 +67,47 @@ void Drop_SteppMotor(void)
 	HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
 	HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_3);
 	osDelay(1);
-	while((limit_SWs.LeftDown != 0) || (limit_SWs.RightDown != 0))
+//	while((limit_SWs.LeftDown != 0) || (limit_SWs.RightDown != 0))
+	while(right_active || left_active)
 	{
 
-		if(limit_SWs.LeftDown == 0)
+		if(left_active && limit_SWs.LeftDown == 0)
 		{
 			HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_3);
 			HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 0);
 			HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 0);
+			left_active = 0;
 		}
 
-		if(limit_SWs.RightDown == 0)
+		if(right_active && limit_SWs.RightDown == 0)
 		{
 			HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_2);
 			HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 0);
 			HAL_GPIO_WritePin(RDIR_GPIO_Port, RDIR_Pin, 1);
+			right_active = 0;
+
 		}
-		 if(limit_SWs.LeftDown == 0 && limit_SWs.RightDown == 0)
-			 break;
+
 
 		vTaskDelay(1);
-//	}
+	}
 
 
 
 }
-}
+
 
 void LiftTheBall(void)
 {
 
-	__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, 250);
-	__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_3, 250);
-
-	HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+//	__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, 250);
+//	__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_3, 250);
+	vTaskDelay(200);
+	HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_3);
 	HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
 	HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 0);
-	vTaskDelay(400);
-	HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_2);
+	vTaskDelay(150);
+	HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_3);
 	HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 0);
 
 	vTaskDelay(600);
@@ -115,7 +119,7 @@ void LiftTheBall(void)
 	HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 0);
 	HAL_GPIO_WritePin(RDIR_GPIO_Port, RDIR_Pin, 1);
 
-	vTaskDelay(2600);
+	vTaskDelay(1300);
 
 	HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 0);
 	HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 0);
@@ -184,21 +188,21 @@ void LiftTheBall(void)
   {
 
 	  // ................... Handle Notifs ...................
-//	  xTaskNotifyWait(0, ULONG_MAX, &NotifyValue, 0);
-//
-//	  if((NotifyValue & LOAD_THE_BALL))
-//	  {
-//		  Ball_Load = 0;
-////		  DownStepperRight();
-////		  DownStepperLeft();
-//		  Drop_SteppMotor();
-////		  LiftTheBall();
-//		  xTaskNotify(MainHandle, LOAD_COMPLETE, eSetBits);
-//	  }
+	  xTaskNotifyWait(0, ULONG_MAX, &NotifyValue, 0);
+
+	  if((NotifyValue & LOAD_THE_BALL))
+	  {
+		  Ball_Load = 0;
+//		  DownStepperRight();
+//		  DownStepperLeft();
+		  Drop_SteppMotor();
+		  LiftTheBall();
+		  xTaskNotify(MainHandle, LOAD_COMPLETE, eSetBits);
+	  }
 
 	  // ................... Handle States ...................
-//	  if(State == 2)   /////////// control motor
-//	  {
+	  if(State == 2)   /////////// control motor
+	  {
 //		  __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, 250);
 //		  __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_3, 250);
 		  if(RDown == 1 && limit_SWs.RightDown != 0)
@@ -236,7 +240,7 @@ void LiftTheBall(void)
 			  HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_3);
 			  HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
 		  }
-//	  }
+	  }
 
 
 
