@@ -59,7 +59,9 @@ typedef enum {
 	LETTER_Y    = 0x11,
 	LETTER_C    = 0x12,
 	LETTER_B    = 0x13,
-	LETTER_I    = 0x14
+	LETTER_I    = 0x14,
+	LETTER_O    = 0x15,
+	LETTER_S    = 0x16
 
 }MAX7219_Numeric;
 

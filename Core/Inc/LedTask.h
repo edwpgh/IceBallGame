@@ -17,5 +17,6 @@
 #include <stdlib.h>
 
 void LedTask(void *argument);
+extern osThreadId_t LedTaskHandle;
 
 #endif /* INC_LEDTASK_H_ */

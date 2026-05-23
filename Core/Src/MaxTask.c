@@ -46,42 +46,57 @@ void ScoreNum(uint16_t Score)
 	max7219_PrintDigit(Digit[8], Y, false);
 
 }
-void PlayDisplay(void)
+void PlayDisplay(void)          ///////////// effect for Load the Ball
 {
-//	max7219_Decode_Off();
-	for(int i = 15; i > 7; i--)
-	{
-		max7219_PrintDigit(Digit[i - 7], LETTER_I, false);
-		max7219_PrintDigit(Digit[i - 6], LETTER_C, false);
-		max7219_PrintDigit(Digit[i - 5], LETTER_E, false);
-		max7219_PrintDigit(Digit[i - 4], MINUS   , false);
-		max7219_PrintDigit(Digit[i - 3], LETTER_B, false);
-		max7219_PrintDigit(Digit[i - 2], LETTER_A, false);
-		max7219_PrintDigit(Digit[i - 1], LETTER_L, false);
-		max7219_PrintDigit(Digit[i],     LETTER_L, false);
-		max7219_PrintDigit(Digit[i + 1], BLANK, false);
+	max7219_Decode_Off();
 
-			for(int y = 1; y < 5 ; y++)
-				max7219_PrintDigit(Digit[y], BLANK, false);
+		max7219_PrintDigit(Digit[5], LETTER_P, false);
+		max7219_PrintDigit(Digit[6], LETTER_L, false);
+		max7219_PrintDigit(Digit[7], LETTER_A, false);
+		max7219_PrintDigit(Digit[8], LETTER_Y, false);
+		osDelay(500);
 
 
-		        osDelay(500);
-	}
-	for(int j = 5; j < 9 ; j++)
-				max7219_PrintDigit(Digit[j], BLANK, false);
 }
-void Ice_Ball_Effect(void)
-{
 
-	for(int i = 2; i < 5; i++)
-		max7219_PrintDigit(Digit[i], BLANK, false);
-	osDelay(400);
+void Ice_Ball_Effect(void)    ///////////// effect for demo mode
+{
+	max7219_Decode_Off();
+
 	max7219_PrintDigit(Digit[2], LETTER_I, false);
 	max7219_PrintDigit(Digit[3], LETTER_C, false);
 	max7219_PrintDigit(Digit[4], LETTER_E, false);
-	osDelay(400);
+	max7219_PrintDigit(Digit[5], LETTER_B, false);
+	max7219_PrintDigit(Digit[6], LETTER_A, false);
+	max7219_PrintDigit(Digit[7], LETTER_L, false);
+	max7219_PrintDigit(Digit[8], LETTER_L, false);
+	vTaskDelay(500);
+	for(int j = 0; j < 9 ; j++)
+		max7219_PrintDigit(Digit[j], BLANK, false);
+	vTaskDelay(500);
+}
 
+void OOPS_Effect(void)       ////////// efect for player Lose
+{
+	MAX_Reset();
+	max7219_Decode_Off();
+	max7219_PrintDigit(Digit[5], LETTER_O, false);
+	max7219_PrintDigit(Digit[6], LETTER_O, false);
+	max7219_PrintDigit(Digit[7], LETTER_P, false);
+	max7219_PrintDigit(Digit[8], LETTER_S, false);
+	osDelay(2000);
 
+	//	for(int j = 5; j < 9 ; j++)
+	//		max7219_PrintDigit(Digit[j], BLANK, false);
+	//	vTaskDelay(500);
+
+}
+
+void MAX_Reset(void)   /////////// Reset the 7seg
+{
+	max7219_Decode_Off();
+	max7219_Clean();
+	max7219_Decode_On();
 }
 
 
@@ -91,17 +106,32 @@ void MaxTask(void *argument)
 
 	while(1)
 	{
-		HAL_GPIO_TogglePin(ASK_LED_GPIO_Port, ASK_LED_Pin);
-		osDelay(100);
-//		if(UpdateSeg == 1)
-//		{
-//			BallNum(BallNumber);
-//			BonusNum(BonusNumber);
-//			ScoreNum(ScoreNumber);
-//			Ice_Ball_Effect();
-			PlayDisplay();
+		if(State == 0)
+		{
+			Ice_Ball_Effect();
+		}
+		else if(State == 2)
+		{
+			if(LoseMode == 0)
+			{
+			max7219_Decode_On();
+			BallNum(Ball);
+			BonusNum(Bonus);
+			ScoreNum(Score);
+			}
+			if(LoseMode == 1)
+			{
+				OOPS_Effect();
+				LoseMode = 0;
+			}
 
-//		}
+		}
+		else if(State == 1)
+		{
+			PlayDisplay();
+		}
+
+		osDelay(1);
 	}
 }
 

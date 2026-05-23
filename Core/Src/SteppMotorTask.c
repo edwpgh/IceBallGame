@@ -8,7 +8,6 @@
 #include "SteppMotorTask.h"
 
 //uint8_t TxData[4] = { 0x11, 0x22, 0x33, 0x44}; Test SPI
-uint32_t NotifyValue;
 /* USER CODE END Header_SteppMotorTask */
 
 void DownStepperRight(void)
@@ -16,12 +15,12 @@ void DownStepperRight(void)
 
 	while(limit_SWs.RightDown != 0)	// Wait for limit switch
 	{
-		HAL_TIM_OC_Start(&htim3, TIM_CHANNEL_2);
+		HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
 		HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 1);
 		HAL_GPIO_WritePin(RDIR_GPIO_Port, RDIR_Pin, 0);
 		vTaskDelay(1);
 	}
-	HAL_TIM_OC_Stop(&htim3, TIM_CHANNEL_3);
+	HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_3);
 	HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 0);
 
 }
@@ -29,47 +28,132 @@ void DownStepperRight(void)
 void DownStepperLeft(void)
 {
 
+	while(limit_SWs.RightDown != 0)	// Wait for limit switch
+		{
+			HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+			HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
+			HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 1);
+			vTaskDelay(1);
+		}
+		HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_2);
+		HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 0);
 
-	while(limit_SWs.LeftDown != 0)	// Wait for limit switch
+}
+
+void Drop_SteppMotor(void)
+{
+//	HAL_TIM_Base_Start(&htim3);
+
+
+
+
+//	for(int i =0 ; i<1000 ; i++)
+//	{
+
+//	HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+
+
+	HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
+	HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 1);
+
+
+
+	HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 1);
+	HAL_GPIO_WritePin(RDIR_GPIO_Port, RDIR_Pin, 0);
+
+//	__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, 250);
+//	__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_3, 250);
+	HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+	HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_3);
+	osDelay(1);
+	while((limit_SWs.LeftDown != 0) || (limit_SWs.RightDown != 0))
 	{
-		HAL_TIM_OC_Start(&htim3, TIM_CHANNEL_3);
-		HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
-		HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 1);
+
+		if(limit_SWs.LeftDown == 0)
+		{
+			HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_3);
+			HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 0);
+			HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 0);
+		}
+
+		if(limit_SWs.RightDown == 0)
+		{
+			HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_2);
+			HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 0);
+			HAL_GPIO_WritePin(RDIR_GPIO_Port, RDIR_Pin, 1);
+		}
+		 if(limit_SWs.LeftDown == 0 && limit_SWs.RightDown == 0)
+			 break;
+
 		vTaskDelay(1);
-	}
-	HAL_TIM_OC_Stop(&htim3, TIM_CHANNEL_3);
+//	}
+
+
+
+}
+}
+
+void LiftTheBall(void)
+{
+
+	__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, 250);
+	__HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_3, 250);
+
+	HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+	HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
+	HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 0);
+	vTaskDelay(400);
+	HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_2);
 	HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 0);
+
+	vTaskDelay(600);
+
+	HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+	HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_3);
+	HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
+	HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 1);
+	HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 0);
+	HAL_GPIO_WritePin(RDIR_GPIO_Port, RDIR_Pin, 1);
+
+	vTaskDelay(2600);
+
+	HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 0);
+	HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 0);
+	HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_2);
+	HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_3);
+
+
 }
 
 
 
- void LiftTheBall(void)
- {
-	 for(int i = 0; i < 200; i++)
-	 {
-		 HAL_TIM_OC_Start(&htim3, TIM_CHANNEL_3);
-		 HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
-		 HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 0);
-		 vTaskDelay(1);
-	 }
-	 HAL_TIM_OC_Stop(&htim3, TIM_CHANNEL_3);
-	 HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 0);
-	 vTaskDelay(1000);
-	 for(int i = 0; i < 1300; i++)
-	 {
-		 HAL_TIM_OC_Start(&htim3, TIM_CHANNEL_3);
-		 HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
-		 HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 0);
-		 HAL_TIM_OC_Start(&htim3, TIM_CHANNEL_2);
-		 HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 1);
-		 HAL_GPIO_WritePin(RDIR_GPIO_Port, RDIR_Pin, 1);
-		 vTaskDelay(1);
-	 }
-	 HAL_TIM_OC_Stop(&htim3, TIM_CHANNEL_3);
-	 HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 0);
-	 HAL_TIM_OC_Stop(&htim3, TIM_CHANNEL_3);
-	 HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 0);
- }
+
+
+//	 for(int i = 0; i < 200; i++)
+//	 {
+//		 HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_3);
+//		 HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
+//		 HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 0);
+//		 vTaskDelay(1);
+//	 }
+//	 HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_3);
+//	 HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 0);
+//	 vTaskDelay(1000);
+//	 for(int i = 0; i < 1300; i++)
+//	 {
+//		 HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_3);
+//		 HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
+//		 HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 0);
+//		 HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+//		 HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 1);
+//		 HAL_GPIO_WritePin(RDIR_GPIO_Port, RDIR_Pin, 1);
+//		 vTaskDelay(1);
+//	 }
+//	 HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_3);
+//	 HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 0);
+//	 HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_3);
+//	 HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 0);
+
 
 
 
@@ -79,8 +163,8 @@ void DownStepperLeft(void)
   /* USER CODE BEGIN SteppMotorTask */
   /* Infinite loop */
 
-//	 HAL_TIM_OC_Start(&htim3, TIM_CHANNEL_2);
-//	 HAL_TIM_OC_Start(&htim3, TIM_CHANNEL_3);
+//	 HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+//	 HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_3);
 //	 max7219_Decode_On();
 
 //	 max7219_PrintDigit(Digit[1], 1, false);
@@ -91,56 +175,71 @@ void DownStepperLeft(void)
 //	 max7219_PrintDigit(Digit[6], 6, false);
 //	 max7219_PrintDigit(Digit[7], 7, false);
 //	 max7219_PrintDigit(Digit[8], 8, false);
-
+	 uint32_t NotifyValue;
+//	 __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, 250);
+//	 __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_3, 250);
+//	 HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+//	 HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_3);
   for(;;)
   {
-//	if(RDown == 1 && limit_SWs.RightDown != 0)
-//	{
-//		HAL_TIM_OC_Start(&htim3, TIM_CHANNEL_2);
-//		HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 1);
-//		HAL_GPIO_WritePin(RDIR_GPIO_Port, RDIR_Pin, 0);
-//	}
-//	else if(RUp == 1 && limit_SWs.RightUp != 0)
-//	{
-//		HAL_TIM_OC_Start(&htim3, TIM_CHANNEL_2);
-//		HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 1);
-//	    HAL_GPIO_WritePin(RDIR_GPIO_Port, RDIR_Pin, 1);
-//	}
-//	else
-//	{
-//		HAL_TIM_OC_Stop(&htim3, TIM_CHANNEL_2);
-//	    HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 1);
-//	}
-//
-//	if(LDown == 1 && limit_SWs.LeftDown != 0)
-//	{
-//		HAL_TIM_OC_Start(&htim3, TIM_CHANNEL_3);
-//		HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
-//		HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 1);
-//	}
-//	else if(LUp == 1 && limit_SWs.LeftUp != 0)
-//	{
-//		HAL_TIM_OC_Start(&htim3, TIM_CHANNEL_3);
-//		HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
-//		HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 0);
-//	}
-//	else
-//	{
-//		HAL_TIM_OC_Stop(&htim3, TIM_CHANNEL_3);
-//		HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
-//	}
 
-	xTaskNotifyWait(0, ULONG_MAX, &NotifyValue, portMAX_DELAY);
-	if(NotifyValue & LOAD_THE_BALL)
-	{
-		DownStepperRight();
-		DownStepperLeft();
-		LiftTheBall();
-	}
-	else if(NotifyValue & LIFT_THE_MOTORS)
-	{
-		// Kossher ...
-	}
+	  // ................... Handle Notifs ...................
+//	  xTaskNotifyWait(0, ULONG_MAX, &NotifyValue, 0);
+//
+//	  if((NotifyValue & LOAD_THE_BALL))
+//	  {
+//		  Ball_Load = 0;
+////		  DownStepperRight();
+////		  DownStepperLeft();
+//		  Drop_SteppMotor();
+////		  LiftTheBall();
+//		  xTaskNotify(MainHandle, LOAD_COMPLETE, eSetBits);
+//	  }
+
+	  // ................... Handle States ...................
+//	  if(State == 2)   /////////// control motor
+//	  {
+//		  __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, 250);
+//		  __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_3, 250);
+		  if(RDown == 1 && limit_SWs.RightDown != 0)
+		  {
+			  HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+			  HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 1);
+			  HAL_GPIO_WritePin(RDIR_GPIO_Port, RDIR_Pin, 0);
+		  }
+		  else if(RUp == 1 && limit_SWs.RightUp != 0)
+		  {
+			  HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+			  HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 1);
+			  HAL_GPIO_WritePin(RDIR_GPIO_Port, RDIR_Pin, 1);
+		  }
+		  else
+		  {
+			  HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_2);
+			  HAL_GPIO_WritePin(RENA_GPIO_Port, RENA_Pin, 1);
+		  }
+
+		  if(LDown == 1 && limit_SWs.LeftDown != 0)
+		  {
+			  HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_3);
+			  HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
+			  HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 1);
+		  }
+		  else if(LUp == 1 && limit_SWs.LeftUp != 0)
+		  {
+			  HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_3);
+			  HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
+			  HAL_GPIO_WritePin(LDIR_GPIO_Port, LDIR_Pin, 0);
+		  }
+		  else
+		  {
+			  HAL_TIM_PWM_Stop(&htim3, TIM_CHANNEL_3);
+			  HAL_GPIO_WritePin(LENA_GPIO_Port, LENA_Pin, 1);
+		  }
+//	  }
+
+
+
 
 
 
@@ -152,7 +251,8 @@ void DownStepperLeft(void)
 
 //     PlayDisplay();
     osDelay(1);
-  }
+		  }
   /* USER CODE END SteppMotorTask */
-}
+  }
+
 

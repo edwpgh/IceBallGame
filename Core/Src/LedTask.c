@@ -96,13 +96,14 @@ void LoseMode_LED(void) //////// for Lose mode ((((((don't forget Break!!!!!))))
 		SR_Write(0x0000);
 		osDelay(500);
 	}
+
 }
 void WinMode_LED(void)
 {
 	for(int i = 10;i>=0; i--)
 			{
 				LED_on(i);
-				osDelay(300);
+				osDelay(500);
 			}
 }
 void LedTask(void *argument)
@@ -126,6 +127,15 @@ void LedTask(void *argument)
 
 	while(1)
 	{
+        if(State == 0)
+        {
+        	DemoMode_LED();
+        }
+        else if(State == 2)
+        {
+        	LED_on(Level);
+        }
+
 
 //		if(Hole != 0 && WinState == 0)
 //		{

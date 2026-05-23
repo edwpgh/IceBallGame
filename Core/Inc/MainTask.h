@@ -19,11 +19,21 @@
 #include "SteppMotorTask.h"
 
 void MainTask(void *argument);
+extern osThreadId_t MainHandle;
 void DF_Choose(uint8_t);
 extern int LUp ;
 extern int LDown;
 extern int RUp ;
 extern int RDown;
+extern int State;
+extern int Ball;
+extern int LoadTheBall;
+extern int Level;
+extern int Bonus;
+extern int Score;
+extern int Win_mode;
+extern int LoseMode;
+extern int Ball_Load;
 extern uint8_t Hole_MSs[11];
 
 

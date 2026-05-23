@@ -19,7 +19,7 @@
 #include "cmsis_gcc.h"
 
 extern TaskHandle_t xSteppMotorHandle;
-
+//extern Hole_MSs[11];
 
 void MS_Task(void *argument);
 

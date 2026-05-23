@@ -11,7 +11,13 @@
 //#define
 
 // Main to step motor notifs
-#define LOAD_THE_BALL	(0x01 << 0)
+#define LOAD_THE_BALL	    (0x01 << 0)
 #define LIFT_THE_MOTORS		(0x01 << 1)
+// step motor to main notifs
+#define LOAD_COMPLETE       (0x01 << 0)
+//Main to Led Notifs
+#define LOSE_Mode           (0x01 << 0)
+// Main to MaxTask
+#define Win_Display         (0x01 << 0)
 
 #endif /* INC_DEFINES_H_ */
