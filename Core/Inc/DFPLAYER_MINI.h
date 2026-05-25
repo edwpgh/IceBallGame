@@ -16,7 +16,19 @@ void DF_Next (void);
 void DF_Pause (void);
 void DF_Previous (void);
 void DF_Playback (void);
+void DF_CheckBuffer(uint8_t byte);
+
 
 void Check_Key (void);
+
+extern volatile uint8_t DF_Finished;
+
+typedef enum {
+    DF_EVENT_NONE = 0,
+    DF_EVENT_TRACK_FINISHED,
+    DF_EVENT_ERROR
+} DF_EventType;
+
+void DF_SetCallback(void (*cb)(DF_EventType event));
 
 #endif /* INC_DFPLAYER_MINI_H_ */

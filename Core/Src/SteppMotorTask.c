@@ -199,6 +199,12 @@ void LiftTheBall(void)
 		  LiftTheBall();
 		  xTaskNotify(MainHandle, LOAD_COMPLETE, eSetBits);
 	  }
+//	  if((NotifyValue & LOAD_THE_BALL) && Level_Passed == 1)
+//	  {
+//		  Drop_SteppMotor();
+//
+//
+//	  }
 
 	  // ................... Handle States ...................
 	  if(State == 2)   /////////// control motor

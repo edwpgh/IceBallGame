@@ -57,6 +57,8 @@
 /* External variables --------------------------------------------------------*/
 extern SPI_HandleTypeDef hspi2;
 extern TIM_HandleTypeDef htim1;
+extern UART_HandleTypeDef huart1;
+
 
 /* USER CODE BEGIN EV */
 
@@ -68,6 +70,7 @@ extern TIM_HandleTypeDef htim1;
 /**
   * @brief This function handles Non maskable interrupt.
   */
+
 void NMI_Handler(void)
 {
   /* USER CODE BEGIN NonMaskableInt_IRQn 0 */

@@ -11,6 +11,12 @@
 #include "DFPLAYER_MINI.h"
 
 extern UART_HandleTypeDef huart;
+
+static void (*DF_Callback)(DF_EventType event) = 0;
+uint8_t DF_Buffer[10];
+uint8_t DF_Index = 0;
+
+
 #define DF_UART &huart1
 
 #define Source      0x02  // TF CARD
@@ -68,6 +74,7 @@ void DF_Pause (void)
 	HAL_Delay(200);
 }
 
+
 void DF_Previous (void)
 {
 	Send_cmd(0x02, 0, 0);
@@ -79,7 +86,25 @@ void DF_Playback (void)
 	Send_cmd(0x0D, 0, 0);
 	HAL_Delay(200);
 }
+void DF_SetCallback(void (*cb)(DF_EventType event))
+{
+    DF_Callback = cb;
+}
+void DF_ProcessByte(uint8_t byte)
+{
+    DF_Buffer[DF_Index++] = byte;
 
+    if(DF_Index >= 10)
+    {
+        DF_Index = 0;
+
+        if(DF_Buffer[3] == 0x3D)
+        {
+            if(DF_Callback)
+                DF_Callback(DF_EVENT_TRACK_FINISHED);
+        }
+    }
+}
 
 
 

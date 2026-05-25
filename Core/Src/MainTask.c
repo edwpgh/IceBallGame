@@ -24,8 +24,17 @@ int Last_Level;
 int Ball_Load;
 int Level_Passed;
 int LoseMode;
+int music;
+
 static TickType_t LastBunusTick = 0;
 
+void MyDFEvent(DF_EventType e)
+{
+    if(e == DF_EVENT_TRACK_FINISHED)
+    {
+        DF_Choose(1); // replay demo
+    }
+}
 
 
 void Update_MS_Stepper(void)
@@ -56,150 +65,169 @@ void MainTask(void *argument)
 {
 
 
-  /* USER CODE BEGIN MainTask */
-	  uint32_t NotifyValue;
-	  DF_Init(50);
-	  DF_Choose(1);
+	/* USER CODE BEGIN MainTask */
+	uint32_t NotifyValue;
 
-	  /* Infinite loop */
-	  while(1)
-	  {
-		  Update_MS_Stepper();
+//		  DF_Choose(1);
+	DF_Init(50);
 
-		  if(State == 0) ////////// Demo Mode
-		  {
-			  //			  DemoMode_LED();
+	/* Infinite loop */
+//	DF_Choose(2);
+	while(1)
+	{
+		Update_MS_Stepper();
 
-			  if(StartButton == 1)
-			  {
-				  xTaskNotify(SteppMotorHandle, LOAD_THE_BALL, eSetBits);
-				  vTaskDelay(50);	// Debounce
-				  while(HAL_GPIO_ReadPin(StartButton_GPIO_Port, StartButton_Pin) == 0)	// Wait to release start btn
-					  vTaskDelay(1);
-				  Ball = 3;
-				  Level = 1;
-				  State = 1;
-				  Bonus = 100;
-				  Score = 0;
-				  Last_Level = 0;
-				  Ball_Load = 1;
+//		DF_Choose(1);
 
-
-			  }
-		  }
-		  else if(State == 1)	/////// Loding the ball
-		  {
-			  if(xTaskNotifyWait(0, ULONG_MAX, &NotifyValue, 0))
-			  {
-				  if(NotifyValue & LOAD_COMPLETE)
-					  State = 2;
-			  }
-		  }
-		  else if(State == 2)	/////////// Playing game ...
-		  {
-			  if(xTaskNotifyWait(0, ULONG_MAX, &NotifyValue, 0))
-			  {
-				  if(NotifyValue & LOAD_COMPLETE)
-					  Ball_Load = 1;
-			  }
-			  if(Hole_MSs[0] == 0)
-			  {
-
-				  xTaskNotify(SteppMotorHandle, LOAD_THE_BALL, eSetBits);
-				  vTaskDelay(50);
-
-//				  if(Last_Level == Level)
-//					  Ball--;
-
-//				  Last_Level = Level;
-				  if(Level_Passed == 0)
-				  {
-					  Ball--;
-					  LoseMode = 1;
-				  }
-				  Level_Passed = 0;
-				  LoseMode = 1;
-
-			  }
-			  while(Hole_MSs[0] == 0)
-				  vTaskDelay(50);
-
-
-			  if(Hole_MSs[Level] == 0)
-			  {
-
-				  xTaskNotify(SteppMotorHandle, LOAD_THE_BALL, eSetBits);
-				  vTaskDelay(50);
+		if(State == 0) ////////// Demo Mode
+		{
+			//			  DemoMode_LED();
 
 
 
-				  int remaining = Bonus;   /////////// Bonus efect Display
+			if(StartButton == 1)
+			{
+				xTaskNotify(SteppMotorHandle, LOAD_THE_BALL, eSetBits);
+				vTaskDelay(50);	// Debounce
+				while(HAL_GPIO_ReadPin(StartButton_GPIO_Port, StartButton_Pin) == 0)	// Wait to release start btn
+					vTaskDelay(1);
+				Ball = 3;
+				Level = 1;
+				State = 1;
+				Bonus = 100;
+				Score = 0;
+				Last_Level = 0;
+				Ball_Load = 1;
+				music = 1;
+//				DF_Pause();
 
-				  int step = remaining / (4000 / 30);
-				  if(step == 0)
-					  step = 1;
-				  if(remaining < 50)
-					  step = remaining;
+			}
+		}
+		else if(State == 1)	/////// Loding the ball
+		{
 
-				  while(remaining > 0)
-				  {
-					  int add;
+			if(xTaskNotifyWait(0, ULONG_MAX, &NotifyValue, 0))
+			{
+				if(NotifyValue & LOAD_COMPLETE)
+					State = 2;
+			}
 
-					  if(remaining >= step)
-					  {
-						  add = step;
-					  }
-					  else
-					  {
-						  add = remaining;
-					  }
+		}
+		else if(State == 2)	/////////// Playing game ...
+		{
+//			DF_Choose(1);
+//			if(music == 1)
+//			{
+//				DF_Choose(1);
+//				music = 0;
+//			}
+			if(xTaskNotifyWait(0, ULONG_MAX, &NotifyValue, 0))
+			{
+				if(NotifyValue & LOAD_COMPLETE)
+					Ball_Load = 1;
+			}
+			if(Hole_MSs[0] == 0)
+			{
 
-					  Score = Score + add;
-					  remaining -= add;
-					  Bonus = remaining;
+				xTaskNotify(SteppMotorHandle, LOAD_THE_BALL, eSetBits);
+				vTaskDelay(50);
 
-					  vTaskDelay(30);
-				  }
-				  Level++;
-				  Level_Passed =1;
-				  Bonus = Level * 100;
-				  if(Level == 10)
-					  Bonus = 999;
-				  vTaskDelay(200);
+				//				  if(Last_Level == Level)
+				//					  Ball--;
 
-			  }
-			  if(Ball_Load == 1)
-			  {
-			  if(xTaskGetTickCount() - LastBunusTick >= 2000 )
-			  {
-				  LastBunusTick = xTaskGetTickCount();
-				  int dec;    ////////   decrement
+				//				  Last_Level = Level;
+//				if(Level_Passed == 0)
+//				{
+					Ball--;
+					LoseMode = 1;
+//
+//				}
 
-				    if(Bonus > 500)
-				        dec = 10;
-				    else if(Bonus == 999)
-				    	dec = 9;
-				    else if(Bonus < 500)
-				        dec = 5;
+				Level_Passed = 0;
+			}
+			while(Hole_MSs[0] == 0)
+				vTaskDelay(50);
 
-				    if(Bonus > dec)
-				        Bonus = Bonus - dec;
-				    else
-				        Bonus = 0;
-			  }
 
-			  }
-			  if(Ball == 0 || Bonus == 0)
-				  State = 0;
-			  if(Level == 10 && Level_Passed == 1)
-			  {
+			if(Hole_MSs[Level] == 0)
+			{
 
-			  }
+				xTaskNotify(SteppMotorHandle, LOAD_THE_BALL, eSetBits);
+				vTaskDelay(50);
 
-		  }
-		  osDelay(1);
-	  }
-    }
-  /* USER CODE END MainTask */
+
+
+				int remaining = Bonus;   /////////// Bonus efect Display
+
+				int step = remaining / (4000 / 30);
+				if(step == 0)
+					step = 1;
+				if(remaining < 50)
+					step = remaining;
+
+				while(remaining > 0)
+				{
+					int add;
+
+					if(remaining >= step)
+					{
+						add = step;
+					}
+					else
+					{
+						add = remaining;
+					}
+
+					Score = Score + add;
+					remaining -= add;
+					Bonus = remaining;
+
+					vTaskDelay(30);
+				}
+				Level++;
+				Level_Passed = 1;
+				Bonus = Level * 100;
+				if(Level == 10)
+					Bonus = 999;
+				vTaskDelay(200);
+
+			}
+			if(Ball_Load == 1)
+			{
+				if(xTaskGetTickCount() - LastBunusTick >= 2000 )
+				{
+					LastBunusTick = xTaskGetTickCount();
+					int dec;    ////////   decrement
+
+					if(Bonus > 500)
+						dec = 10;
+					else if(Bonus == 999)
+						dec = 9;
+					else if(Bonus < 500)
+						dec = 5;
+
+					if(Bonus > dec)
+						Bonus = Bonus - dec;
+					else
+						Bonus = 0;
+				}
+
+			}
+			if(Ball == 0 || Bonus == 0)
+			{
+
+				State = 0;
+				DF_Pause();
+			}
+			if(Level == 10 && Level_Passed == 1)
+			{
+
+			}
+
+		}
+		osDelay(1);
+	}
+}
+/* USER CODE END MainTask */
 
 
