@@ -25,6 +25,9 @@ int Ball_Load;
 int Level_Passed;
 int LoseMode;
 int music;
+int Finish_Game_Lose;
+int Finish_Game_Win;
+int Score_Effect;
 
 static TickType_t LastBunusTick = 0;
 
@@ -97,8 +100,10 @@ void MainTask(void *argument)
 				Bonus = 100;
 				Score = 0;
 				Last_Level = 0;
-				Ball_Load = 1;
+				Ball_Load = 0;
 				music = 1;
+				Score_Effect = 1;
+				Ball_Load = 1;
 //				DF_Pause();
 
 			}
@@ -140,6 +145,7 @@ void MainTask(void *argument)
 //				{
 					Ball--;
 					LoseMode = 1;
+
 //
 //				}
 
@@ -152,8 +158,11 @@ void MainTask(void *argument)
 			if(Hole_MSs[Level] == 0)
 			{
 
-				xTaskNotify(SteppMotorHandle, LOAD_THE_BALL, eSetBits);
+//				xTaskNotify(SteppMotorHandle, LOAD_THE_BALL, eSetBits);
+//				vTaskDelay(50);
+				xTaskNotify(SteppMotorHandle, DROP_THE_MOTORS, eSetBits);
 				vTaskDelay(50);
+
 
 
 
@@ -167,6 +176,7 @@ void MainTask(void *argument)
 
 				while(remaining > 0)
 				{
+
 					int add;
 
 					if(remaining >= step)
@@ -181,9 +191,20 @@ void MainTask(void *argument)
 					Score = Score + add;
 					remaining -= add;
 					Bonus = remaining;
+					if(remaining < 10)
+					{
+						Score_Effect = 1;
+					}
 
 					vTaskDelay(30);
 				}
+				if(Score_Effect == 1)
+				{
+					xTaskNotify(SteppMotorHandle, BONUS_EFFECT_COMPLETE, eSetBits);
+					vTaskDelay(10);
+				}
+
+
 				Level++;
 				Level_Passed = 1;
 				Bonus = Level * 100;
@@ -194,6 +215,7 @@ void MainTask(void *argument)
 			}
 			if(Ball_Load == 1)
 			{
+
 				if(xTaskGetTickCount() - LastBunusTick >= 2000 )
 				{
 					LastBunusTick = xTaskGetTickCount();
@@ -213,13 +235,14 @@ void MainTask(void *argument)
 				}
 
 			}
-			if(Ball == 0 || Bonus == 0)
+			if(Ball == 0)
 			{
-
+				Finish_Game_Lose = 1;
+				osDelay(2000);
 				State = 0;
 				DF_Pause();
 			}
-			if(Level == 10 && Level_Passed == 1)
+			if(Level == 11)
 			{
 
 			}

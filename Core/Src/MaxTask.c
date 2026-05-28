@@ -17,6 +17,12 @@ uint16_t BonusNumber = 200;
 uint16_t ScoreNumber;
 //uint8_t UpdateSeg;
 
+void MAX_Reset(void)   /////////// Reset the 7seg
+{
+	max7219_Decode_Off();
+	max7219_Clean();
+	max7219_Decode_On();
+}
 
 void BallNum(uint8_t Ball)
 {
@@ -86,17 +92,32 @@ void OOPS_Effect(void)       ////////// efect for player Lose
 	max7219_PrintDigit(Digit[8], LETTER_S, false);
 	osDelay(2000);
 
-	//	for(int j = 5; j < 9 ; j++)
-	//		max7219_PrintDigit(Digit[j], BLANK, false);
-	//	vTaskDelay(500);
-
+//		for(int j = 5; j < 9 ; j++)
+//			max7219_PrintDigit(Digit[j], BLANK, false);
+//		vTaskDelay(500);
 }
-
-void MAX_Reset(void)   /////////// Reset the 7seg
+void LoseEffect(void)
 {
+	MAX_Reset();
 	max7219_Decode_Off();
-	max7219_Clean();
-	max7219_Decode_On();
+	for(int i = 0 ; i < 4 ; i++)
+	{
+
+		max7219_PrintDigit(Digit[2], LETTER_Y, false);
+		max7219_PrintDigit(Digit[3], LETTER_O, false);
+		max7219_PrintDigit(Digit[4], LETTER_U, false);
+		max7219_PrintDigit(Digit[5], LETTER_L, false);
+		max7219_PrintDigit(Digit[6], LETTER_O, false);
+		max7219_PrintDigit(Digit[7], LETTER_S, false);
+		max7219_PrintDigit(Digit[8], LETTER_E, false);
+		osDelay(500);
+		max7219_Clean();
+		osDelay(500);
+	}
+
+
+
+
 }
 
 
@@ -112,7 +133,7 @@ void MaxTask(void *argument)
 		}
 		else if(State == 2)
 		{
-			if(LoseMode == 0)
+			if(LoseMode == 0 && Finish_Game_Lose == 0)
 			{
 			max7219_Decode_On();
 			BallNum(Ball);
@@ -123,6 +144,11 @@ void MaxTask(void *argument)
 			{
 				OOPS_Effect();
 				LoseMode = 0;
+			}
+			if(Finish_Game_Lose == 1)
+			{
+				LoseEffect();
+				Finish_Game_Lose = 0;
 			}
 
 		}

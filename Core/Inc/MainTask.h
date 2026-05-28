@@ -34,6 +34,8 @@ extern int Score;
 extern int Win_mode;
 extern int LoseMode;
 extern int Ball_Load;
+extern int Finish_Game_Lose;
+extern int Score_Effect;
 extern uint8_t Hole_MSs[11];
 
 

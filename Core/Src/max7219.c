@@ -36,6 +36,7 @@ static uint8_t SYMBOLS[] = {
 		0x30,   // LETTER I
 		0x7E,   // LETTER O
 		0x5B,   // LETTER S
+		0x3E    // LETTER U
 
 };
 
